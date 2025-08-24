@@ -1,0 +1,1 @@
+You will be building a Django CRM. Initially, you have to create a coding structure on your system and import necessary files and packages. Following this configuration, you have to establish a superuser account with administrative privileges. Following that, we'll create a simple login and logout method tailored exclusively for the superuser's secure access to the CRM system. 
