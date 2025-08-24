@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if customer %}Edit{% else %}Add{% endif %} Customer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        input {
+            margin-bottom: 15px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        input:focus {
+            border-color: #4A90E2;
+            outline: none;
+            box-shadow: 0px 0px 6px rgba(74, 144, 226, 0.5);
+        }
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #4A90E2;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        button:hover {
+            background: #357ABD;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #555;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .back-link:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>{% if customer %}Edit{% else %}Add{% endif %} Customer</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Name" value="{{ customer.name|default:'' }}" required>
+            <input type="email" name="email" placeholder="Email" value="{{ customer.email|default:'' }}" required>
+            <input type="text" name="phone" placeholder="Phone" value="{{ customer.phone|default:'' }}">
+            
+            <button type="submit">Save</button>
+        </form>
+        
+        <a href="{% url 'customer_list' %}" class="back-link">← Back to Customer List</a>
+    </div>
+</body>
+</html>

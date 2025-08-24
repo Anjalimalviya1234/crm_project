@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            margin: 0;
+            padding: 0;
+        }
+        .dashboard-container {
+            max-width: 800px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: #4A90E2;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #357ABD;
+        }
+        .btn-danger {
+            background: #FF4C4C;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #CC0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Welcome to CRM Dashboard (Superuser)</h2>
+        <p>Only superusers can see this page.</p>
+
+        <!-- Manage Customers Button -->
+        <a href="{% url 'customer_list' %}" class="btn btn-primary">Manage Customers</a>
+        <br><br>
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+</body>
+</html>
+ashboard</title>
+</head>
+<body>
+    <h2>Welcome to CRM Dashboard (Superuser)</h2>
+    <p>Only superusers can see this page.</p>
+
+    <!-- Manage Customers Button -->
+    <a href="{% url 'customer_list' %}">
+        <button>Manage Customers</button>
+    </a>
+
+    <br><br>
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>
